@@ -1,4 +1,4 @@
-# OfficeVision AI — Sketch-to-Photorealistic Office Renderer
+# OfficeVision AI - Sketch-to-Photorealistic Office Renderer
 
 An AI-powered **Image-to-Image Translation** studio for corporate interior designers and workplace planners. **OfficeVision AI** transforms rough 2D office layout sketches and hand-drawn perspective drawings into photorealistic architectural interior renders while strictly preserving original wall, glazing, workstation, and furniture geometry.
 
