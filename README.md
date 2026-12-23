@@ -8,10 +8,10 @@ An AI-powered **Image-to-Image Translation** studio for corporate interior desig
 
 ## Key Capabilities
 
-- **Multi-Source Sketch Input:** Start from 4 built-in perspective office presets, upload `PNG` / `JPG` / `WEBP` line drawings, or sketch directly inside the interactive HTML5 Architectural Sketch Pad (Pen, Straight Wall/Line, Desk/Frame Rectangle, Eraser, toggleable grid overlay, and multi-step Undo/Redo).
+- **Multi-Source Sketch Input:** Start from 4 built-in perspective office presets, upload `PNG` / `JPG` / `WEBP` line drawings or sketch directly inside the interactive HTML5 Architectural Sketch Pad (Pen, Straight Wall/Line, Desk/Frame Rectangle, Eraser, toggleable grid overlay, and multi-step Undo/Redo).
 - **Structure-Preserving Diffusion Pipeline:** Combines **Realistic Vision V5.1** (`SG161222/Realistic_Vision_V5.1_noVAE`) conditioned on **ControlNet Canny** (`lllyasviel/control_v11p_sd15_canny`) using custom single-ridge stroke extraction and **LCM-LoRA** acceleration (5–6 fast inference steps), plus optional **Gemini Flash Vision** spatial object captioning.
-- **Fault-Tolerant Engine Router:** Supports Local ControlNet Diffusion, Google Gemini Image (`gemini-2.5-flash-image`), OpenAI Image (`gpt-image-1`), Replicate ControlNet, Hugging Face Inference, and Offline Structural Preview. In `Auto` mode, quota (`429`), outage (`503`), or DNS/offline errors automatically fall back to cached local ControlNet diffusion.
-- **Interactive Inspection & Quantitative Scoring:** Side-by-side **Split Comparison Slider**, **Photoreal** view, **Pin Review** coordinate annotations, one-click PNG export, and automated **Edge Alignment (%)** / **Structural Fidelity (%)** scoring.
+- **Fault-Tolerant Engine Router:** Supports Local ControlNet Diffusion, Google Gemini Image (`gemini-2.5-flash-image`), OpenAI Image (`gpt-image-1`), Replicate ControlNet, Hugging Face Inference and Offline Structural Preview. In `Auto` mode, quota (`429`), outage (`503`) or DNS/offline errors automatically fall back to cached local ControlNet diffusion.
+- **Interactive Inspection & Quantitative Scoring:** Side-by-side **Split Comparison Slider**, **Photoreal** view, **Pin Review** coordinate annotations, one-click PNG export and automated **Edge Alignment (%)** / **Structural Fidelity (%)** scoring.
 - **Corporate Stakeholder Approval Board:** SQLite-persisted gallery filterable by `All Concepts`, `In Review`, `Approved`, and `Changes Requested`. Posting a spatial pin flags revisions; approving a concept signs off and clears resolved revision pins.
 
 ---
@@ -20,21 +20,21 @@ An AI-powered **Image-to-Image Translation** studio for corporate interior desig
 
 All renders below were generated locally using the **ControlNet Canny + Realistic Vision V5.1 + LCM-LoRA** pipeline directly from sketch inputs:
 
-### 1. Open-Plan Tech Studio *(Biophilic Living Studio — Warm Architectural Evening)*
+### 1. Open-Plan Tech Studio *(Biophilic Living Studio - Warm Architectural Evening)*
 > **Edge Alignment:** `94.8%` · **Structural Fidelity:** `85.9%` · **Status:** Approved
 
 | Input Architectural Sketch | Photorealistic Output Render |
 | :---: | :---: |
 | ![Biophilic Input Sketch](docs/examples/biophilic_input_sketch.png) | ![Biophilic Output Render](docs/examples/biophilic_output_render.png) |
 
-### 2. Executive Corner Suite *(Modern Oak & Glass — Golden Hour Sunlight)*
+### 2. Executive Corner Suite *(Modern Oak & Glass - Golden Hour Sunlight)*
 > **Edge Alignment:** `94.8%` · **Structural Fidelity:** `83.6%`
 
 | Input Architectural Sketch | Photorealistic Output Render |
 | :---: | :---: |
 | ![Executive Input Sketch](docs/examples/executive_input_sketch.png) | ![Executive Output Render](docs/examples/executive_output_render.png) |
 
-### 3. Custom Hand-Drawn Canvas Sketch *(Industrial Tech Loft — Golden Hour Sunlight)*
+### 3. Custom Hand-Drawn Canvas Sketch *(Industrial Tech Loft - Golden Hour Sunlight)*
 > **Edge Alignment:** `97.0%` · **Structural Fidelity:** `83.4%` · **Source:** Live HTML5 Sketch Pad
 
 | Hand-Drawn Sketch Pad Input | Photorealistic Output Render |
@@ -142,13 +142,13 @@ Open **http://localhost:5173/** in your browser (interactive API documentation i
 
 ## Optional: Fast GPU Rendering on Google Colab (T4 GPU)
 
-Running 512px ControlNet diffusion locally on CPU takes roughly 2–4 minutes per render. For **~4–6 second renders** using a free **NVIDIA T4 GPU**, upload [`colab_t4_backend.ipynb`](colab_t4_backend.ipynb) to Google Colab (`Runtime -> Change runtime type -> T4 GPU`), run its cells, and set the printed Ngrok URL as the `/api` proxy target inside [`frontend/vite.config.ts`](frontend/vite.config.ts).
+Running 512px ControlNet diffusion locally on CPU takes roughly 2–4 minutes per render. For **~4–6 second renders** using a free **NVIDIA T4 GPU**, upload [`colab_t4_backend.ipynb`](colab_t4_backend.ipynb) to Google Colab (`Runtime -> Change runtime type -> T4 GPU`), run its cells and set the printed Ngrok URL as the `/api` proxy target inside [`frontend/vite.config.ts`](frontend/vite.config.ts).
 
 ---
 
 ## Testing & Verification
 
-Run the automated backend API, fallback routing, and PyTorch model test suite:
+Run the automated backend API, fallback routing and PyTorch model test suite:
 ```powershell
 python -m pytest backend/tests/test_api.py -v
 ```
