@@ -1,0 +1,26 @@
+# Environment & Secrets
+.env
+**/.env
+.env.*
+!.env.example
+
+# Runtime database, user renders & saved API keys
+backend/data/
+
+# Python caches & virtual environments
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+**/.pytest_cache/
+.venv/
+venv/
+
+# Frontend build & dependencies
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+
+# Local reference & project report documents
+CaptionAI - Groq(LLaMA 3.3-70B).pdf
+OfficeVision AI - Project Report.docx
